@@ -4,7 +4,7 @@ using Verse;
 namespace AR_PawnShields;
 
 /// <summary>
-///     Contains extra information for the patched pawn generator to give a appropiate shield to the pawn.
+///     Contains extra information for the patched pawn generator to give an appropiate shield to the pawn.
 /// </summary>
 public class ShieldPawnGeneratorProperties : DefModExtension
 {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LotRM_ShieldNotEquipped>no shield equipped</LotRM_ShieldNotEquipped>
+  <LotRM_ShieldAbsorbDamageNever>the shield takes no damage when blocking</LotRM_ShieldAbsorbDamageNever>
+  <LotRM_ShieldBlockMeleeNever>the shield cannot block melee attacks</LotRM_ShieldBlockMeleeNever>
+  <LotRM_ShieldBlockRangedNever>the shield cannot block ranged attacks</LotRM_ShieldBlockRangedNever>
+  <LotRM_ShieldHitPointAutoDiscardThreshold>Discard threshold</LotRM_ShieldHitPointAutoDiscardThreshold>
+  <LotRM_ShieldHitPointAutoDiscardThresholdEx>The shield is automatically discarded when its hit points fall to this percentage.</LotRM_ShieldHitPointAutoDiscardThresholdEx>
+  <LotRM_ShieldHitPointAutoDiscardThresholdNever>the shield is never automatically discarded</LotRM_ShieldHitPointAutoDiscardThresholdNever>
+  <LotRM_ShieldDamageToFatigueFactor>Damage to fatigue factor</LotRM_ShieldDamageToFatigueFactor>
+  <LotRM_ShieldDamageToFatigueFactorEx>Percentage of blocked damage converted into fatigue.</LotRM_ShieldDamageToFatigueFactorEx>
+  <LotRM_ShieldDamageToFatigueFactorNever>blocking does not cause fatigue</LotRM_ShieldDamageToFatigueFactorNever>
+</LanguageData>

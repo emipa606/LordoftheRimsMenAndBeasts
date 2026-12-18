@@ -11,6 +11,6 @@ public class StatWorker_Shield_BaseMeleeBlockChance : StatWorker_Shield
 
     protected override string GetDisabledExplanation()
     {
-        return "ShieldBlockMeleeNever".Translate();
+        return "LotRM_ShieldBlockMeleeNever".Translate();
     }
 }

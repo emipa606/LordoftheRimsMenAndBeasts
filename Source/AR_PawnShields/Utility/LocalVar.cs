@@ -11,7 +11,7 @@ public readonly struct LocalVar : IEquatable<LocalVar>
 
     public bool IsPinned => local.IsPinned;
 
-    public int LocalIndex => local.LocalIndex;
+    private int LocalIndex => local.LocalIndex;
 
     public Type LocalType => local.LocalType;
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <!-- EN: melee shield block chance -->
+  <LotRM_MeleeShieldBlockChance.label>melee shield block chance</LotRM_MeleeShieldBlockChance.label>
+  <!-- EN: Chance to block a melee attack that would otherwise hit. -->
+  <LotRM_MeleeShieldBlockChance.description>Chance to block a melee attack that would otherwise hit.</LotRM_MeleeShieldBlockChance.description>
+  <!-- EN: ranged shield block chance -->
+  <LotRM_RangedShieldBlockChance.label>ranged shield block chance</LotRM_RangedShieldBlockChance.label>
+  <!-- EN: Chance to block a ranged attack that would otherwise hit. -->
+  <LotRM_RangedShieldBlockChance.description>Chance to block a ranged attack that would otherwise hit.</LotRM_RangedShieldBlockChance.description>
+  <!-- EN: melee block chance multiplier -->
+  <LotRM_Shield_BaseMeleeBlockChance.label>melee block chance multiplier</LotRM_Shield_BaseMeleeBlockChance.label>
+  <!-- EN: Multiplier applied to the wielder's melee block chance. -->
+  <LotRM_Shield_BaseMeleeBlockChance.description>Multiplier applied to the wielder's melee block chance.</LotRM_Shield_BaseMeleeBlockChance.description>
+  <!-- EN: ranged block chance multiplier -->
+  <LotRM_Shield_BaseRangedBlockChance.label>ranged block chance multiplier</LotRM_Shield_BaseRangedBlockChance.label>
+  <!-- EN: Multiplier applied to the wielder's ranged block chance. -->
+  <LotRM_Shield_BaseRangedBlockChance.description>Multiplier applied to the wielder's ranged block chance.</LotRM_Shield_BaseRangedBlockChance.description>
+  <!-- EN: damage absorption -->
+  <LotRM_Shield_DamageAbsorbed.label>damage absorption</LotRM_Shield_DamageAbsorbed.label>
+  <!-- EN: Fraction of blocked damage applied to the shield. -->
+  <LotRM_Shield_DamageAbsorbed.description>Fraction of blocked damage applied to the shield.</LotRM_Shield_DamageAbsorbed.description>
+</LanguageData>

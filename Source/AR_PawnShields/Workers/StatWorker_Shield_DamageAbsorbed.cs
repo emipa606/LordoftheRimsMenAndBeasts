@@ -11,6 +11,6 @@ public class StatWorker_Shield_DamageAbsorbed : StatWorker_Shield
 
     protected override string GetDisabledExplanation()
     {
-        return "ShieldAbsorbDamageNever".Translate();
+        return "LotRM_ShieldAbsorbDamageNever".Translate();
     }
 }

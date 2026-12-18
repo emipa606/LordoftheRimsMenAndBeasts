@@ -15,12 +15,6 @@ public static class PawnShieldGenerator
     private static List<ThingStuffPair> allShieldPairs;
     private static readonly List<ThingStuffPair> workingShields = [];
 
-    //static PawnShieldGenerator()
-    //{
-    //    //Initialise all shields.
-    //    Reset();
-    //}
-
     /// <summary>
     ///     Tries to generate a shield for the pawn.
     /// </summary>
@@ -61,7 +55,6 @@ public static class PawnShieldGenerator
 
         if (workingShields.Count == 0)
         {
-            //Log.Warning("No working shields found for " + pawn.Label + "::" + pawn.KindLabel);
             return;
         }
 
@@ -71,12 +64,9 @@ public static class PawnShieldGenerator
             var thingWithComps = (ThingWithComps)ThingMaker.MakeThing(thingStuffPair.thing, thingStuffPair.stuff);
             PawnGenerator.PostProcessGeneratedGear(thingWithComps, pawn);
             var compEquippable = thingWithComps.GetCompShield();
-            if (compEquippable != null)
+            if (compEquippable != null && pawn.Ideo != null)
             {
-                if (pawn.Ideo != null)
-                {
-                    compEquippable.parent.StyleDef = pawn.Ideo.GetStyleFor(thingWithComps.def);
-                }
+                compEquippable.parent.StyleDef = pawn.Ideo.GetStyleFor(thingWithComps.def);
             }
 
             var biocodeWeaponChance = request.BiocodeWeaponChance > 0f

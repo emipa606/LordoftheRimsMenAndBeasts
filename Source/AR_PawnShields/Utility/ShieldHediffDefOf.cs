@@ -1,12 +1,10 @@
-﻿using RimWorld;
-using Verse;
+﻿using Verse;
 
 namespace AR_PawnShields;
 
 /// <summary>
 ///     Convenience class for getting Defs.
 /// </summary>
-[DefOf]
 public static class ShieldHediffDefOf
 {
     /// <summary>
@@ -16,6 +14,6 @@ public static class ShieldHediffDefOf
 
     static ShieldHediffDefOf()
     {
-        DefOfHelper.EnsureInitializedInCtor(typeof(ShieldHediffDefOf));
+        ShieldFatigue = DefDatabase<HediffDef>.GetNamed("LotRM_ShieldFatigue");
     }
 }

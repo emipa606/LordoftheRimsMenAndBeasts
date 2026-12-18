@@ -11,6 +11,6 @@ public class StatWorker_Shield_BaseRangedBlockChance : StatWorker_Shield
 
     protected override string GetDisabledExplanation()
     {
-        return "ShieldBlockRangedNever".Translate();
+        return "LotRM_ShieldBlockRangedNever".Translate();
     }
 }

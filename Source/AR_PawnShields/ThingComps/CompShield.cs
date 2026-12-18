@@ -74,7 +74,6 @@ public class CompShield : ThingComp
         if (ShieldProps.canBlockMelee && !ranged)
         {
             var chance = defender.GetStatValue(ShieldStatsDefOf.MeleeShieldBlockChance);
-            //Log.Message("Melee block chance: " + chance.ToStringPercent());
             if (Rand.Chance(chance))
             {
                 absorbedDamage = true;
@@ -83,7 +82,6 @@ public class CompShield : ThingComp
         else if (ShieldProps.canBlockRanged && ranged)
         {
             var chance = defender.GetStatValue(ShieldStatsDefOf.RangedShieldBlockChance);
-            //Log.Message("Ranged block chance: " + chance.ToStringPercent());
             if (Rand.Chance(chance))
             {
                 absorbedDamage = true;
@@ -129,7 +127,7 @@ public class CompShield : ThingComp
     /// <param name="defender">Defender doing the blocking.</param>
     /// <param name="dinfo">Describes the incoming damage.</param>
     /// <param name="ranged">Is this attack ranged or melee?</param>
-    public virtual void MakeBlockEffect(Pawn defender, DamageInfo dinfo, bool ranged)
+    protected virtual void MakeBlockEffect(Pawn defender, DamageInfo dinfo, bool ranged)
     {
         FleckMaker.ThrowMicroSparks(defender.Position.ToVector3(), defender.Map);
     }

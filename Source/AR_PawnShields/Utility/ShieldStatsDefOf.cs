@@ -1,11 +1,11 @@
 ﻿using RimWorld;
+using Verse;
 
 namespace AR_PawnShields;
 
 /// <summary>
 ///     Convenience class for getting Defs.
 /// </summary>
-[DefOf]
 public static class ShieldStatsDefOf
 {
     /// <summary>
@@ -40,6 +40,11 @@ public static class ShieldStatsDefOf
 
     static ShieldStatsDefOf()
     {
-        DefOfHelper.EnsureInitializedInCtor(typeof(ShieldStatsDefOf));
+        Shield = DefDatabase<StatCategoryDef>.GetNamed("LotRM_Shield");
+        Shield_BaseMeleeBlockChance = DefDatabase<StatDef>.GetNamed("LotRM_Shield_BaseMeleeBlockChance");
+        Shield_BaseRangedBlockChance = DefDatabase<StatDef>.GetNamed("LotRM_Shield_BaseRangedBlockChance");
+        Shield_DamageAbsorbed = DefDatabase<StatDef>.GetNamed("LotRM_Shield_DamageAbsorbed");
+        MeleeShieldBlockChance = DefDatabase<StatDef>.GetNamed("LotRM_MeleeShieldBlockChance");
+        RangedShieldBlockChance = DefDatabase<StatDef>.GetNamed("LotRM_RangedShieldBlockChance");
     }
 }

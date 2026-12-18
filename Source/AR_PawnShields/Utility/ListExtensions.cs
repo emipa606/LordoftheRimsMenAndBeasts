@@ -8,7 +8,7 @@ public static class ListExtensions
 {
     public static List<T> AsList<T>(this IEnumerable<T> enumerable)
     {
-        return enumerable as List<T> ?? [..enumerable];
+        return enumerable as List<T> ?? [.. enumerable];
     }
 
     public static List<T> PopAll<T>(this ICollection<T> collection)
@@ -18,55 +18,58 @@ public static class ListExtensions
         return list;
     }
 
-    public static int FindSequenceIndex<T>(this List<T> list, params Predicate<T>[] sequenceMatches)
+    extension<T>(List<T> list)
     {
-        return list.FindSequenceIndex(0, list.Count, sequenceMatches);
-    }
-
-    private static int FindSequenceIndex<T>(this List<T> list, int startIndex, int count,
-        params Predicate<T>[] sequenceMatches)
-    {
-        if (sequenceMatches is null)
+        public int FindSequenceIndex(params Predicate<T>[] sequenceMatches)
         {
-            throw new ArgumentNullException(nameof(sequenceMatches));
+            return list.FindSequenceIndex(0, list.Count, sequenceMatches);
         }
 
-        if (sequenceMatches.Length == 0)
+        private int FindSequenceIndex(int startIndex, int count,
+            params Predicate<T>[] sequenceMatches)
         {
-            throw new ArgumentException("sequenceMatches must not be empty");
-        }
-
-        if (count - sequenceMatches.Length < 0)
-        {
-            return -1;
-        }
-
-        count -= sequenceMatches.Length - 1;
-        var index = list.FindIndex(startIndex, count, sequenceMatches[0]);
-        while (index != -1)
-        {
-            var allMatched = true;
-            for (var matchIndex = 1; matchIndex < sequenceMatches.Length; matchIndex++)
+            if (sequenceMatches is null)
             {
-                if (sequenceMatches[matchIndex](list[index + matchIndex]))
+                throw new ArgumentNullException(nameof(sequenceMatches));
+            }
+
+            if (sequenceMatches.Length == 0)
+            {
+                throw new ArgumentException("sequenceMatches must not be empty");
+            }
+
+            if (count - sequenceMatches.Length < 0)
+            {
+                return -1;
+            }
+
+            count -= sequenceMatches.Length - 1;
+            var index = list.FindIndex(startIndex, count, sequenceMatches[0]);
+            while (index != -1)
+            {
+                var allMatched = true;
+                for (var matchIndex = 1; matchIndex < sequenceMatches.Length; matchIndex++)
                 {
-                    continue;
+                    if (sequenceMatches[matchIndex](list[index + matchIndex]))
+                    {
+                        continue;
+                    }
+
+                    allMatched = false;
+                    break;
                 }
 
-                allMatched = false;
-                break;
+                if (allMatched)
+                {
+                    break;
+                }
+
+                startIndex++;
+                count--;
+                index = list.FindIndex(startIndex, count, sequenceMatches[0]);
             }
 
-            if (allMatched)
-            {
-                break;
-            }
-
-            startIndex++;
-            count--;
-            index = list.FindIndex(startIndex, count, sequenceMatches[0]);
+            return index;
         }
-
-        return index;
     }
 }

@@ -7,37 +7,41 @@ namespace AR_PawnShields;
 /// </summary>
 public static class ShieldUtility
 {
-    // Avoiding ThingWithComps.GetComp<T> and implementing a specific non-generic version of it here.
-    // That method is slow because the `isinst` instruction with generic type arg operands is very slow,
-    // while `isinst` instruction against non-generic type operand like used below is fast (~6x as fast for me).
-    public static CompShield GetCompShield(this ThingWithComps thing)
+    extension(ThingWithComps thing)
     {
-        var comps = thing.AllComps;
-        for (int i = 0, count = comps.Count; i < count; i++)
+        // Avoiding ThingWithComps.GetComp<T> and implementing a specific non-generic version of it here.
+        // That method is slow because the `isinst` instruction with generic type arg operands is very slow,
+        // while `isinst` instruction against non-generic type operand like used below is fast (~6x as fast for me).
+        public CompShield GetCompShield()
         {
-            if (comps[i] is CompShield comp)
+            var comps = thing.AllComps;
+            for (int i = 0, count = comps.Count; i < count; i++)
             {
-                return comp;
+                if (comps[i] is CompShield comp)
+                {
+                    return comp;
+                }
             }
+
+            return null;
         }
 
-        return null;
+        private bool HasCompShield()
+        {
+            var comps = thing.AllComps;
+            for (int i = 0, count = comps.Count; i < count; i++)
+            {
+                if (comps[i] is CompShield)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 
     // Slightly faster than `thing.GetCompShield() != null`
-    private static bool HasCompShield(this ThingWithComps thing)
-    {
-        var comps = thing.AllComps;
-        for (int i = 0, count = comps.Count; i < count; i++)
-        {
-            if (comps[i] is CompShield)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     // Avoiding ThingDef.GetCompProperties<T> and implementing a specific non-generic version of it here.
     // That method is slow because the `isinst` instruction with generic type arg operands is very slow,

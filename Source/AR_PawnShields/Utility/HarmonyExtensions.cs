@@ -17,21 +17,23 @@ public static class HarmonyExtensions
         instructions[insertionIndex].TransferLabelsAndBlocksFrom(origInstruction, labelsToTransfer, blocksToTransfer);
     }
 
-    private static void TransferLabelsAndBlocksFrom(this CodeInstruction instruction,
-        CodeInstruction otherInstruction,
-        IEnumerable<Label> labelsToTransfer = null, IEnumerable<ExceptionBlock> blocksToTransfer = null)
+    extension(CodeInstruction instruction)
     {
-        instruction.labels.AddRange(labelsToTransfer == null
-            ? otherInstruction.labels.PopAll()
-            : labelsToTransfer.Where(otherInstruction.labels.Remove));
+        private void TransferLabelsAndBlocksFrom(CodeInstruction otherInstruction,
+            IEnumerable<Label> labelsToTransfer = null, IEnumerable<ExceptionBlock> blocksToTransfer = null)
+        {
+            instruction.labels.AddRange(labelsToTransfer == null
+                ? otherInstruction.labels.PopAll()
+                : labelsToTransfer.Where(otherInstruction.labels.Remove));
 
-        instruction.blocks.AddRange(blocksToTransfer == null
-            ? otherInstruction.blocks.PopAll()
-            : blocksToTransfer.Where(otherInstruction.blocks.Remove));
-    }
+            instruction.blocks.AddRange(blocksToTransfer == null
+                ? otherInstruction.blocks.PopAll()
+                : blocksToTransfer.Where(otherInstruction.blocks.Remove));
+        }
 
-    public static bool IsBrfalse(this CodeInstruction instruction)
-    {
-        return instruction.opcode == OpCodes.Brfalse_S || instruction.opcode == OpCodes.Brfalse;
+        public bool IsBrfalse()
+        {
+            return instruction.opcode == OpCodes.Brfalse_S || instruction.opcode == OpCodes.Brfalse;
+        }
     }
 }

@@ -1,44 +1,107 @@
-# .github/copilot-instructions.md
+# GitHub Copilot Instructions for Lord of the Rims - Men and Beasts (Continued)
+
+Welcome to the GitHub Copilot instructions for the Lord of the Rims - Men and Beasts (Continued) mod. This guide will help you understand the mod's purpose, key features, coding patterns, and how to effectively use GitHub Copilot for development.
 
 ## Mod Overview and Purpose
 
-**Mod Name**: Lord of the Rims - Men and Beasts (Continued)
+**Mod Name:** Lord of the Rims - Men and Beasts (Continued)
 
-This mod is a continuation of Jecrell's original "Lord of the Rims - Men and Beasts" mod for RimWorld. It serves to update and maintain the mod in an unofficial capacity until such time as Jecrell returns or the original team resumes development. The primary focus of the mod is to introduce the Gondor faction, along with various creatures and equipment from Middle-Earth lore into the RimWorld universe. Note that the mod is not in a finished state and currently covers only the Gondor faction and a selection of beasts and monsters.
+**Author:** Jecrell
+
+**Description:** This mod is an unofficial port of Jecrell's original Middle-earth-themed mod. It adds various factions, equipment, and supporting creatures of Middle-earth to the RimWorld game. The tech level has been lowered to Medieval, and backstories have been changed to tribal.
+
+**Status:** This mod is not finished and currently only includes the Gondor faction and some beasts/monsters. It will be updated if the original team resumes work.
 
 ## Key Features and Systems
 
-- **Gondor Faction**: Introduces the Gondorian faction with unique backstories and lowered tech level to Medieval, as opposed to the original game's timeline. This reflects the tribal-like history of the race in Middle-Earth's lore.
-- **Creatures from Middle-Earth**: Incorporates mythical beasts and monsters to enrich the RimWorld universe with fantasy elements.
-- **Equipment and Armor**: Adds new medieval-themed armor and weapons to reflect the era and theme of Middle-Earth.
+### Factions
+- **Gondor:** The main faction included in the mod, featuring unique equipment and creatures.
+
+### Equipment
+- **Armors and Shields:** Various medieval-style armors and shields for different factions.
+- **Weapons:** Medieval weapons for pawns to use in combat.
+
+### Creatures
+- **Beasts and Monsters:** Supporting creatures and monsters specific to the Middle-earth theme.
+
+### Backstories
+- **Tribal:** Backstories have been adapted to reflect a tribal setting.
 
 ## Coding Patterns and Conventions
 
-1. **Class Naming**: Class names follow a clear, descriptive naming convention often indicating their specific purpose, like `Building_Beacon`, `Building_BeaconUnlit`, `JobDriver_LightBeacon`, and `WorkGiver_LightBeacon`.
+### C# Code Structure
+- **Mod Extensions:** Files like `ShieldPawnGeneratorProperties.cs` define custom properties and behaviors.
+- **Patches:** Files in the `Patches` directory use Harmony patching to modify game behavior. For example, `Pawn_DropAndForbidEverything.cs` contains postfix patches for pawn actions.
+- **HarmonyPatches.cs:** This file manages all Harmony patches and includes methods for injecting custom functionality into existing game code.
 
-2. **Method Structure**: Methods are usually public and explicitly describe their actions, such as `Light()` in `Building_BeaconUnlit` and `LightBeacon()` in `JobDriver_LightBeacon`.
-
-3. **Inheritance and Modularity**: Facilitate code reusability and structure by extending classes from RimWorld's own classes like `Building_WorkTable` and `JobDriver`.
-
-## XML Integration
-
-- XML files are used to define races, factions, and equipment. These require identification and ID referencing within the C# code to integrate with game mechanics.
-- Ensure consistency with XML tags and C# references for flawless mod operation.
-- XML is leveraged to modify backstories and tech levels without altering base game files, enabling compatibility and ease of updates.
+### XML Integration
+- **Defs Files:** XML files in the `Defs` directory define various game entities such as `ThingDef`, `PawnKindDef`, and `BuildingDef`.
+- **Example XML File:** `LotRM_GArmor.xml` defines armor items for the Gondor faction.
 
 ## Harmony Patching
 
-- Harmony patches can be applied to override or modify base game functions at runtime without altering the original code, ensuring compatibility between mods.
-- Focus on targeted patching for specific methods involving the interaction of new factions, creatures, or equipment.
-- Maintain clear and specific Harmony patches to support future changes or potential integration with additional content.
+Harmony patching is a crucial part of mod development in RimWorld. It allows you to modify or extend existing game code without modifying the original source files.
+
+### Example Harmony Patch
+csharp
+public static class HarmonyPatches
+{
+    [HarmonyPatch(typeof(Pawn_EquipmentTracker), "MakeRoomFor")]
+    public static class Pawn_EquipmentTracker_MakeRoomFor_Patch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn_EquipmentTracker __instance, Thing eq, ref bool __result)
+        {
+            // Custom logic to handle equipment tracking
+            Log.Message("Postfix patch applied to MakeRoomFor method");
+        }
+    }
+}
+
+
+### Key Points
+- **Patch Location:** Patches are typically located in the `Patches` directory.
+- **Patch Type:** Use `HarmonyPrefix`, `HarmonyPostfix`, or `HarmonyTranspiler` depending on where you want to inject your code.
+- **Logging:** Add logging to verify that your patches are being applied correctly.
 
 ## Suggestions for Copilot
 
-1. Generate code templates for adding new creatures or factions based on the existing pattern, ensuring consistent data structure and namespaces.
-2. Utilize Copilot to suggest method bodies and structure when extending new feature functionality like additional faction roles or interactions.
-3. Employ Copilot to draft Harmony patches, keeping in mind the overriding patterns used, and conform to best practices such as targeting specific methods or adding new functionality.
-4. Suggest XML tag attributes and values based on existing entries for new additions, ensuring a coherent structure and naming pattern.
+### General Tips
+- **Start with Comments:** Provide detailed comments in your code to guide Copilot's suggestions.
+- **Use XML Templates:** When creating new XML defs, use existing templates as a reference.
+- **Review Patches:** Always review generated Harmony patches to ensure they meet your requirements.
 
-5. Help with writing test cases and debugging outputs to streamline the development and integration process.
+### Specific Recommendations
+- **XML Defs:** When creating new XML files, start with an existing def and modify it to fit your needs.
+- **C# Logic:** When implementing new logic, use existing patterns from the `Patches` and `Mod Extensions` directories as a guide.
+- **Debugging:** If Copilot generates code that causes issues, use the RimWorld log and Discord channel for support.
 
-This instruction document is a guide to assist contributors and maintainers with continuing development and error-free maintenance of the mod, leveraging Copilot to enhance productivity and code reliability.
+## Conclusion
+
+The Lord of the Rims - Men and Beasts (Continued) mod offers a rich Middle-earth experience in RimWorld. By following these coding patterns and conventions, and utilizing GitHub Copilot effectively, you can contribute to or extend the functionality of this mod. Happy coding!
+
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
+

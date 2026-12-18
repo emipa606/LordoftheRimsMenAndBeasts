@@ -29,7 +29,7 @@ public class StatPart_ShieldStatFactor : StatPart
             $"    {shieldStat.LabelCap}: {value.ToStringByStyle(shieldStat.toStringStyle, ToStringNumberSense.Factor)}";
         if (shield == null)
         {
-            text += $" ({"ShieldNotEquipped".Translate()})";
+            text += $" ({"LotRM_ShieldNotEquipped".Translate()})";
         }
 
         return text;

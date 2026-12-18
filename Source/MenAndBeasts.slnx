@@ -7,4 +7,48 @@
   </Configurations>
   <Project Path="AR_PawnShields/AR_PawnShields.csproj" />
   <Project Path="MenAndBeasts/MenAndBeasts.csproj" />
+  <Folder Name="/XML/1.7/Defs/_Gondor/">
+    <File Path="../1.7/Defs/_Gondor/LotRM_GArmor.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GArmorRangers.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GBuildings.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GFaction.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GHelms.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GJobs.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GNames.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GPawnKinds.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GPawnKindsRangers.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GPawnKindsRiders.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GShields.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GSounds.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GWeapons.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GWeaponsBow.xml" />
+    <File Path="../1.7/Defs/_Gondor/LotRM_GWorkGivers.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Bodies/">
+    <File Path="../1.7/Defs/Bodies/LotRB_AnimalBodies.xml" />
+    <File Path="../1.7/Defs/Bodies/LotRB_AnimalParts.xml" />
+    <File Path="../1.7/Defs/Bodies/LotRB_MonsterBodies.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Races/">
+    <File Path="../1.7/Defs/ThingDefs_Races/LotRB_Beasts.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Races/LotRB_Monsters.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Factions_Misc.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/LOTR_Keyed.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/_LotRSharedDefs/">
+    <File Path="../1.7/Defs/_LotRSharedDefs/LotR_Horses.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ResearchProjectDefs/">
+    <File Path="../1.7/Defs/ResearchProjectDefs/LotRM_Research.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/Animal_LotR.xml" />
+  </Folder>
 </Solution>
